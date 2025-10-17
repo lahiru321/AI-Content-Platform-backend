@@ -3,12 +3,15 @@ const os = require('os');
 const path = require('path');
 
 const logger = require('./middleware/logger');
+const registerMorgan = require('./middleware/morgan');
 const helloRoutes = require('./routes/hello');
 
 const app = express();
 const port = process.env.PORT || 3000;
 
 app.use(express.json());
+// request logging: morgan (file + console)
+registerMorgan(app);
 app.use(logger);
 
 // Mount routes
